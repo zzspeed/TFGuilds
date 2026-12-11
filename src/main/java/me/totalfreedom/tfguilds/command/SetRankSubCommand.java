@@ -2,7 +2,7 @@ package me.totalfreedom.tfguilds.command;
 
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -52,7 +52,7 @@ public class SetRankSubCommand extends Common implements SubCommand
             return;
         }
 
-        String name = StringUtils.join(args, " ", 2, args.length);
+        String name = Strings.join(args, " ", 2, args.length);
         if (!guild.hasRank(name))
         {
             sender.sendMessage(PREFIX + "That rank does not exist.");

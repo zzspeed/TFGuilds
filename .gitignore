@@ -1,4 +1,7 @@
 /.idea/
-target/
-out/
-TFGuilds.iml
+/.gradle/
+/build/
+/target/
+/out/
+/run/
+*.iml

@@ -1,9 +1,12 @@
 name: TFGuilds
-version: ${project.version}
+version: ${version}
 main: me.totalfreedom.tfguilds.TFGuilds
-api-version: 1.17
+api-version: '26.3'
 authors: [ Fleek, super, speed ]
 description: A guilds plugin for the TotalFreedom server.
+libraries:
+  - com.mysql:mysql-connector-j:9.5.0
+  - org.xerial:sqlite-jdbc:3.51.1.0
 softdepend:
   - TotalFreedomMod
 commands:

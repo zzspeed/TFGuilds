@@ -5,7 +5,7 @@ import java.util.List;
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.TFGuilds;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -34,7 +34,7 @@ public class DisbandSubCommand extends Common implements SubCommand
                 return;
             }
 
-            Guild guild = Guild.getGuild(StringUtils.join(args, " ", 1, args.length));
+            Guild guild = Guild.getGuild(Strings.join(args, " ", 1, args.length));
             if (guild == null)
             {
                 sender.sendMessage(PREFIX + "That guild does not exist.");

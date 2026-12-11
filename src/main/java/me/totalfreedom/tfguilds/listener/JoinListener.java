@@ -27,7 +27,7 @@ public class JoinListener implements Listener
         User user = User.getUserFromPlayer(player);
         if (user == null)
         {
-            User.create(player);
+            user = User.create(player);
         }
 
         Guild guild = Guild.getGuild(player);

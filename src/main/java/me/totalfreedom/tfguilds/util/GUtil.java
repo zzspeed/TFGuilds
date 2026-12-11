@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import me.totalfreedom.tfguilds.TFGuilds;
-import net.md_5.bungee.api.ChatColor;
+import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -20,36 +22,34 @@ public class GUtil
             "admin", "owner", "moderator", "developer", "console", "dev", "staff",
             "mod", "sra", "sta", "sa", "super admin", "telnet admin", "senior admin",
             "trial mod", "trial moderator", "trialmod", "trialmoderator");
-    private static final Pattern CHAT_COLOR_FORMAT = Pattern.compile("&([a-fk-or0-9]|#[a-f0-9]{6})", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HEX_COLOR = Pattern.compile("&#([a-f0-9A-F]{6})");
+    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
 
     public static String colorize(String string)
     {
-        if (string != null)
+        if (string == null)
         {
-            Matcher matcher = Pattern.compile("&#[a-f0-9A-F]{6}").matcher(string);
-            while (matcher.find())
-            {
-                String code = matcher.group().replace("&", "");
-                string = string.replace("&" + code, ChatColor.of(code) + "");
-            }
-
-            string = ChatColor.translateAlternateColorCodes('&', string);
+            return null;
         }
-        return string;
+        String expanded = HEX_COLOR.matcher(string).replaceAll(match -> {
+            StringBuilder hex = new StringBuilder("\u00a7x");
+            for (char digit : match.group(1).toLowerCase(java.util.Locale.ROOT).toCharArray())
+            {
+                hex.append('\u00a7').append(digit);
+            }
+            return Matcher.quoteReplacement(hex.toString());
+        });
+        return ChatColor.translateAlternateColorCodes('&', expanded);
+    }
+
+    public static Component legacyComponent(String string)
+    {
+        return LEGACY.deserialize(string);
     }
 
     public static String removeColorCodes(String string)
     {
-        /*String s = null;
-        if (string != null)
-        {
-            Matcher matcher = CHAT_COLOR_FORMAT.matcher(string);
-            while (matcher.find())
-            {
-                s = string.replaceAll(matcher.group(), "");
-            }
-        }*/
-        return ChatColor.stripColor(string);
+        return string == null ? null : ChatColor.stripColor(colorize(string).replaceAll("(?i)\u00a7x", ""));
     }
 
     public static boolean containsBlacklistedWord(String string)

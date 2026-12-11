@@ -7,6 +7,7 @@ public class ReflectionsHelper
 {
 
     public static <T> Object getField(T instance, String name) {
+        if (instance == null) return null;
         try
         {
             Field f = instance.getClass().getDeclaredField(name);
@@ -21,6 +22,7 @@ public class ReflectionsHelper
     }
 
      public static <T> Method getMethod(T instance, String name, Class<?>... parameterTypes) {
+        if (instance == null) return null;
         try
         {
             Method f = instance.getClass().getDeclaredMethod(name, parameterTypes);

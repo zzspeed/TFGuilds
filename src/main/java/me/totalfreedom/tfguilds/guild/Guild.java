@@ -13,7 +13,7 @@ import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.TFGuilds;
 import me.totalfreedom.tfguilds.config.ConfigEntry;
 import me.totalfreedom.tfguilds.util.GUtil;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -453,7 +453,7 @@ public class Guild
         List<Integer> mod = new ArrayList<>();
         moderators.forEach(uuid ->
                 mod.add(User.getUserFromUuid(uuid).getId()));
-        return StringUtils.join(mod, ",");
+        return Strings.join(mod, ",");
     }
 
     public String getMemberIds()
@@ -461,7 +461,7 @@ public class Guild
         List<Integer> mem = new ArrayList<>();
         members.forEach(member ->
                 mem.add(User.getUserFromUuid(member).getId()));
-        return StringUtils.join(mem, ",");
+        return Strings.join(mem, ",");
     }
 
     public String getMotd()
@@ -606,7 +606,7 @@ public class Guild
             ArrayList<Integer> rankMembers = new ArrayList<>();
             ranks.get(name).forEach(uuid ->
                     rankMembers.add(User.getUserFromUuid(uuid).getId()));
-            return StringUtils.join(rankMembers, ",");
+            return Strings.join(rankMembers, ",");
         }
         return null;
     }
@@ -844,16 +844,16 @@ public class Guild
                 .append(ChatColor.GRAY).append("Owner: ")
                 .append(ChatColor.GOLD).append(Bukkit.getOfflinePlayer(owner).getName()).append("\n")
                 .append(ChatColor.GRAY).append("Moderators: ")
-                .append(ChatColor.GOLD).append(StringUtils.join(getModeratorNames(), ", ")).append("\n");
+                .append(ChatColor.GOLD).append(Strings.join(getModeratorNames(), ", ")).append("\n");
 
         for (String rank : ranks.keySet())
         {
             builder.append(ChatColor.GRAY).append(rank).append(": ")
-                    .append(ChatColor.GOLD).append(StringUtils.join(getNamesByRank(rank), ", ")).append("\n");
+                    .append(ChatColor.GOLD).append(Strings.join(getNamesByRank(rank), ", ")).append("\n");
         }
 
         builder.append(ChatColor.GRAY).append("Members: ")
-                .append(ChatColor.GOLD).append(StringUtils.join(getMemberOnlyNames(), ", "));
+                .append(ChatColor.GOLD).append(Strings.join(getMemberOnlyNames(), ", "));
         return builder.toString();
     }
 
@@ -868,7 +868,7 @@ public class Guild
                 ChatColor.GRAY + " Members: " + ChatColor.GOLD + (members.size() + 1) + "\n" +
                 ChatColor.GRAY + " Tag: " + ChatColor.GOLD + (tag != null ? GUtil.colorize(tag) : "None") + "\n" +
                 ChatColor.GRAY + " State: " + ChatColor.GOLD + state.name() + "\n" +
-                ChatColor.GRAY + " Ranks (" + ranks.size() + "): " + ChatColor.GOLD + StringUtils.join(getRankNames(), ", ") + "\n" +
+                ChatColor.GRAY + " Ranks (" + ranks.size() + "): " + ChatColor.GOLD + Strings.join(getRankNames(), ", ") + "\n" +
                 ChatColor.GRAY + " Created At: " + ChatColor.GOLD + GUtil.formatTime(createdAt);
     }
 

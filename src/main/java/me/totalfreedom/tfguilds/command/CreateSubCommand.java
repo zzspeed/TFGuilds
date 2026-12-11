@@ -3,7 +3,7 @@ package me.totalfreedom.tfguilds.command;
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
 import me.totalfreedom.tfguilds.util.GUtil;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -33,8 +33,8 @@ public class CreateSubCommand extends Common implements SubCommand
             return;
         }
 
-        String name = StringUtils.join(args, " ", 1, args.length);
-        if (!StringUtils.isAlphanumericSpace(name) || name.isBlank())
+        String name = Strings.join(args, " ", 1, args.length);
+        if (!Strings.isAlphanumericSpace(name) || name.isBlank())
         {
             sender.sendMessage(PREFIX + "The guild name must be alphanumeric.");
             return;

@@ -6,7 +6,7 @@ public enum ConfigEntry
 {
 
     GUILD_CHAT_LOGGING("server.guild_chat_logging"),
-    GUILD_TAGS("server.guild_tags"),
+    GUILD_TAGS("server.guild_tags_enabled"),
     GUILD_TAG_MAX_LENGTH("server.guild_tag_max_length"),
     GLOBAL_TAG_MAX_LENGTH("server.global_tag_max_length"),
     CONNECTION_TYPE("settings.connection"),

@@ -4,7 +4,7 @@ import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.config.ConfigEntry;
 import me.totalfreedom.tfguilds.guild.Guild;
 import me.totalfreedom.tfguilds.util.GUtil;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -51,7 +51,7 @@ public class TagSubCommand extends Common implements SubCommand
             if (args[1].equalsIgnoreCase("set"))
             {
                 int length = ConfigEntry.GUILD_TAG_MAX_LENGTH.getInteger();
-                String tag = StringUtils.join(args, " ", 2, args.length);
+                String tag = Strings.join(args, " ", 2, args.length);
                 tag = tag.replace("%tag%", guild.getName());
                 if (GUtil.removeColorCodes(tag).length() > length && length > 0)
                 {
@@ -76,7 +76,7 @@ public class TagSubCommand extends Common implements SubCommand
                     return;
                 }
 
-                guild = Guild.getGuild(StringUtils.join(args, " ", 2, args.length));
+                guild = Guild.getGuild(Strings.join(args, " ", 2, args.length));
                 if (guild == null)
                 {
                     sender.sendMessage(PREFIX + "That guild does not exist.");

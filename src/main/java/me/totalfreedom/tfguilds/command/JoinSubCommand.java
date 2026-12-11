@@ -2,7 +2,7 @@ package me.totalfreedom.tfguilds.command;
 
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -31,7 +31,7 @@ public class JoinSubCommand extends Common implements SubCommand
             return;
         }
 
-        Guild guild = Guild.getGuild(StringUtils.join(args, " ", 1, args.length));
+        Guild guild = Guild.getGuild(Strings.join(args, " ", 1, args.length));
         if (guild == null)
         {
             sender.sendMessage(PREFIX + "That guild does not exist.");

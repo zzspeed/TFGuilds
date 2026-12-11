@@ -4,7 +4,7 @@
 
 settings:
   # Types: mysql, sqlite
-  connection: mysql
+  connection: sqlite
 
 server:
   # Log guild chat to console?

@@ -1,10 +1,11 @@
 package me.totalfreedom.tfguilds.sql;
 
 import java.io.File;
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Locale;
+import java.util.logging.Level;
 import me.totalfreedom.tfguilds.TFGuilds;
 import me.totalfreedom.tfguilds.config.ConfigEntry;
 
@@ -12,9 +13,18 @@ public class SQLDatabase
 {
 
     private Connection connection;
+    private final TFGuilds plugin;
+    private final boolean mysql;
 
     public SQLDatabase(TFGuilds plugin)
     {
+        this.plugin = plugin;
+        String type = ConfigEntry.CONNECTION_TYPE.getString();
+        if (type == null || !(type.equalsIgnoreCase("mysql") || type.equalsIgnoreCase("sqlite")))
+        {
+            throw new IllegalArgumentException("settings.connection must be mysql or sqlite");
+        }
+        mysql = type.toLowerCase(Locale.ROOT).equals("mysql");
         String password = ConfigEntry.MYSQL_PASSWORD.getString();
         if (password == null)
         {
@@ -22,8 +32,9 @@ public class SQLDatabase
         }
         try
         {
-            if ("mysql".equals(ConfigEntry.CONNECTION_TYPE.getString().toLowerCase()))
+            if (mysql)
             {
+                Class.forName("com.mysql.cj.jdbc.Driver");
                 connection = DriverManager.getConnection(String.format("jdbc:mysql://%s:%d/%s",
                                 ConfigEntry.MYSQL_HOST.getString(),
                                 ConfigEntry.MYSQL_PORT.getInteger(),
@@ -33,15 +44,17 @@ public class SQLDatabase
             }
             else
             {
-                connection = DriverManager.getConnection("jdbc:sqlite:" + createDBFile(plugin).getAbsolutePath().replace("%20", " "));
+                Class.forName("org.sqlite.JDBC");
+                connection = DriverManager.getConnection("jdbc:sqlite:" + new File(plugin.getDataFolder(), "database.db").getAbsolutePath());
             }
 
             createTables();
-            plugin.getLogger().info("Connection to the MySQL server established!");
+            plugin.getLogger().info("Connection to " + (mysql ? "MySQL" : "SQLite") + " established!");
         }
-        catch (SQLException ex)
+        catch (SQLException | ClassNotFoundException ex)
         {
-            plugin.getLogger().severe("Could not connect to MySQL server!");
+            close();
+            throw new IllegalStateException("Could not initialize the TFGuilds database", ex);
         }
     }
 
@@ -52,22 +65,20 @@ public class SQLDatabase
 
     private void createTables() throws SQLException
     {
-        connection.prepareStatement("CREATE TABLE IF NOT EXISTS `users` (" +
+        executeSchema("CREATE TABLE IF NOT EXISTS `users` (" +
                 "`uuid` TEXT," +
                 "`tag` BOOLEAN," +
                 "`chat` BOOLEAN," +
-                "`rowid` INTEGER AUTO_INCREMENT PRIMARY KEY)")
-                .execute();
-        connection.prepareStatement("CREATE TABLE IF NOT EXISTS `warps` (" +
+                "`rowid` INTEGER " + (mysql ? "AUTO_INCREMENT PRIMARY KEY" : "PRIMARY KEY AUTOINCREMENT") + ")");
+        executeSchema("CREATE TABLE IF NOT EXISTS `warps` (" +
                 "`guild_id` TEXT," +
                 "`name` TEXT," +
                 "`x` DOUBLE," +
                 "`y` DOUBLE," +
                 "`z` DOUBLE," +
                 "`world` TEXT," +
-                "`rowid` INTEGER AUTO_INCREMENT PRIMARY KEY)")
-                .execute();
-        connection.prepareStatement("CREATE TABLE IF NOT EXISTS `guilds` (" +
+                "`rowid` INTEGER " + (mysql ? "AUTO_INCREMENT PRIMARY KEY" : "PRIMARY KEY AUTOINCREMENT") + ")");
+        executeSchema("CREATE TABLE IF NOT EXISTS `guilds` (" +
                 "`id` TEXT," +
                 "`name` TEXT," +
                 "`owner` TEXT," +
@@ -83,31 +94,38 @@ public class SQLDatabase
                 "`world` TEXT," +
                 "`creation` LONG," +
                 "`usetag` BOOLEAN," +
-                "`rowid` INTEGER AUTO_INCREMENT PRIMARY KEY)")
-                .execute();
-        connection.prepareStatement("CREATE TABLE IF NOT EXISTS `ranks` (" +
+                "`rowid` INTEGER " + (mysql ? "AUTO_INCREMENT PRIMARY KEY" : "PRIMARY KEY AUTOINCREMENT") + ")");
+        executeSchema("CREATE TABLE IF NOT EXISTS `ranks` (" +
                 "`guild_id` TEXT," +
                 "`name` TEXT," +
                 "`members` TEXT," +
-                "`rowid` INTEGER AUTO_INCREMENT PRIMARY KEY)")
-                .execute();
+                "`rowid` INTEGER " + (mysql ? "AUTO_INCREMENT PRIMARY KEY" : "PRIMARY KEY AUTOINCREMENT") + ")");
     }
 
-    private File createDBFile(TFGuilds plugin)
+    private void executeSchema(String sql) throws SQLException
     {
-        File file = new File(plugin.getDataFolder(), "database.db");
-        if (!file.exists())
+        try (var statement = connection.prepareStatement(sql))
+        {
+            statement.execute();
+        }
+    }
+
+    public void close()
+    {
+        if (connection != null)
         {
             try
             {
-                file.createNewFile();
-                plugin.getLogger().info("Creating database.db file");
+                connection.close();
             }
-            catch (IOException e)
+            catch (SQLException ex)
             {
-                e.printStackTrace();
+                plugin.getLogger().log(Level.WARNING, "Could not close the database", ex);
+            }
+            finally
+            {
+                connection = null;
             }
         }
-        return file;
     }
 }

@@ -3,7 +3,7 @@ package me.totalfreedom.tfguilds.command;
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
 import me.totalfreedom.tfguilds.util.GUtil;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -43,7 +43,7 @@ public class MotdSubCommand extends Common implements SubCommand
         {
             if (args[1].equalsIgnoreCase("set"))
             {
-                String message = StringUtils.join(args, " ", 2, args.length);
+                String message = Strings.join(args, " ", 2, args.length);
                 guild.setMotd(message);
                 sender.sendMessage(PREFIX + "Set the guild's MOTD to " + ChatColor.GOLD + GUtil.colorize(message));
             }

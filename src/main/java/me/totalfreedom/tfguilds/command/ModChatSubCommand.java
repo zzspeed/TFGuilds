@@ -2,7 +2,7 @@ package me.totalfreedom.tfguilds.command;
 
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -37,7 +37,7 @@ public class ModChatSubCommand extends Common implements SubCommand
             return;
         }
 
-        String message = StringUtils.join(args, " ", 1, args.length);
+        String message = Strings.join(args, " ", 1, args.length);
         guild.chat(playerSender, message, true);
     }
 }

@@ -2,7 +2,7 @@ package me.totalfreedom.tfguilds.command;
 
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -38,7 +38,7 @@ public class DeleteRankSubCommand extends Common implements SubCommand
             return;
         }
 
-        String name = StringUtils.join(args, " ", 1, args.length);
+        String name = Strings.join(args, " ", 1, args.length);
         if (!guild.hasRank(name))
         {
             sender.sendMessage(PREFIX + "That rank does not exist!");

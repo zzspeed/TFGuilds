@@ -69,11 +69,21 @@ public class Config extends YamlConfiguration
         YamlConfiguration writer = YamlConfiguration.loadConfiguration(file);
 
         AtomicBoolean shouldSave = new AtomicBoolean(false);
+        // Preserve the setting written by older versions of TFGuilds.
+        if (writer.contains("server.guild_tags"))
+        {
+            writer.set("server.guild_tags_enabled", writer.getBoolean("server.guild_tags"));
+            writer.set("server.guild_tags", null);
+            shouldSave.set(true);
+        }
 
         try {
             reader.getKeys(true).forEach(key -> {
-                if (!writer.contains(key)) writer.set(key, reader.get(key));
-                if (!shouldSave.get()) shouldSave.set(true);
+                if (!reader.isConfigurationSection(key) && !writer.contains(key))
+                {
+                    writer.set(key, reader.get(key));
+                    shouldSave.set(true);
+                }
             });
             if (shouldSave.get()) {
                 writer.save(file);

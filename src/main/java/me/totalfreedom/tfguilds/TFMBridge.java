@@ -16,8 +16,9 @@ public class TFMBridge
 
     public /*TotalFreedomMod*/ Plugin getTfm()
     {
-        if (tfm == null)
+        if (tfm == null || !tfm.isEnabled())
         {
+            tfm = null;
             try
             {
                 final Plugin tfmPlugin = plugin.getServer().getPluginManager().getPlugin("TotalFreedomMod");
@@ -47,7 +48,7 @@ public class TFMBridge
         {
             return (boolean)isAdmin.invoke(adminList, player) /*getTfm().adminList.isAdmin(player)*/;
         }
-        catch (IllegalAccessException | InvocationTargetException e)
+        catch (IllegalAccessException | InvocationTargetException | RuntimeException e)
         {
             e.printStackTrace();
         }
@@ -67,7 +68,7 @@ public class TFMBridge
         {
             return (boolean)isAdmin.invoke(adminList, sender) /*getTfm().adminList.isAdmin(player)*/;
         }
-        catch (IllegalAccessException | InvocationTargetException e)
+        catch (IllegalAccessException | InvocationTargetException | RuntimeException e)
         {
             e.printStackTrace();
         }
@@ -87,7 +88,7 @@ public class TFMBridge
         {
             return (boolean)isVanished.invoke(adminList, player.getName()) /*getTfm().adminList.isVanished(player.getName)*/;
         }
-        catch (IllegalAccessException | InvocationTargetException e)
+        catch (IllegalAccessException | InvocationTargetException | RuntimeException e)
         {
             e.printStackTrace();
         }
@@ -110,7 +111,7 @@ public class TFMBridge
 
             return (String)getTag.invoke(fPlayer);
         }
-        catch (IllegalAccessException | InvocationTargetException e)
+        catch (IllegalAccessException | InvocationTargetException | RuntimeException e)
         {
             e.printStackTrace();
         }
@@ -134,7 +135,7 @@ public class TFMBridge
 
             setTag.invoke(fPlayer, (Object)null);
         }
-        catch (IllegalAccessException | InvocationTargetException e)
+        catch (IllegalAccessException | InvocationTargetException | RuntimeException e)
         {
             e.printStackTrace();
         }

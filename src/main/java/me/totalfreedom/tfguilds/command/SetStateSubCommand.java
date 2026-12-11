@@ -2,7 +2,7 @@ package me.totalfreedom.tfguilds.command;
 
 import me.totalfreedom.tfguilds.Common;
 import me.totalfreedom.tfguilds.guild.Guild;
-import org.apache.commons.lang.StringUtils;
+import me.totalfreedom.tfguilds.util.Strings;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -42,7 +42,7 @@ public class SetStateSubCommand extends Common implements SubCommand
         if (state == null)
         {
             sender.sendMessage(PREFIX + ChatColor.GOLD + args[1] + ChatColor.GRAY + " is not a valid state. Available options: "
-                    + ChatColor.GOLD + StringUtils.join(Guild.State.values(), ", "));
+                    + ChatColor.GOLD + Strings.join(Guild.State.values(), ", "));
             return;
         }
 
